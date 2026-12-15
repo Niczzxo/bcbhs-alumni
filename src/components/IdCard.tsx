@@ -81,17 +81,21 @@ function CardFront({ member }: { member: UserProfile }) {
         {/* hairline gold frame, same as the back side */}
         <div className="pointer-events-none absolute inset-[8px] rounded-[12px] border border-[#d4a94e]/40" />
 
-        {/* everything centered, inside the gold frame */}
-        <div className="absolute inset-[8px] flex flex-col items-center overflow-hidden rounded-[12px] px-[4.5cqw] pb-[4cqw] pt-[4.5cqw] text-center">
+        {/* everything centered, inside the gold frame. shrink-0 on
+            every child: in the downloaded PNG (html-to-image on some
+            phones) the column can measure taller than the card, and
+            shrinkable text lines collapsed/wrapped into the photo
+            (owner report, 2026-12-16). */}
+        <div className="absolute inset-[8px] flex flex-col items-center overflow-hidden rounded-[12px] px-[4.5cqw] pb-[4cqw] pt-[4.5cqw] text-center [&>*]:shrink-0">
           {/* logo, centered */}
           <span className="relative block h-[12cqw] w-[12cqw] overflow-hidden rounded-full ring-2 ring-[#d4a94e]">
             <Image src="/images/logo.jpg" alt="BCBHS Alumni logo" fill className="object-cover" />
           </span>
           {/* association name, centered */}
-          <p className="font-display mt-[2cqw] text-[5.4cqw] font-extrabold tracking-[0.16em] text-white">
+          <p className="font-display mt-[2cqw] whitespace-nowrap text-[5.4cqw] font-extrabold tracking-[0.16em] text-white">
             BCBHS <span className="text-gold-gradient">ALUMNI</span>
           </p>
-          <p className="mt-[0.8cqw] text-[1.9cqw] uppercase tracking-[0.32em] text-white/55">
+          <p className="mt-[0.8cqw] whitespace-nowrap text-[1.9cqw] uppercase tracking-[0.28em] text-white/55">
             Official ID · Est. 2023
           </p>
 
@@ -118,7 +122,7 @@ function CardFront({ member }: { member: UserProfile }) {
           {/* standing, big, right below the name: the member's official
               position when one is assigned, otherwise plain MEMBER, so the
               card always states what the holder is in the association */}
-          <p className="font-display mt-[1.8cqw] text-[4.4cqw] font-extrabold uppercase leading-none tracking-[0.18em] text-[#f0cd7e]">
+          <p className="font-display mt-[1.8cqw] whitespace-nowrap text-[4.4cqw] font-extrabold uppercase leading-none tracking-[0.18em] text-[#f0cd7e]">
             {member.position?.trim() ? member.position : "Member"}
           </p>
 
@@ -126,41 +130,41 @@ function CardFront({ member }: { member: UserProfile }) {
           <div className="mt-[3.4cqw] w-full rounded-2xl border border-white/12 bg-white/[0.05] p-[5cqw] backdrop-blur-md">
             <div className="grid grid-cols-2 gap-x-[4cqw] gap-y-[3cqw]">
               <div>
-                <p className="text-[1.8cqw] uppercase tracking-[0.24em] text-white/45">Member ID</p>
+                <p className="whitespace-nowrap text-[1.8cqw] uppercase tracking-[0.24em] text-white/45">Member ID</p>
                 <p className="mt-[0.5cqw] font-mono text-[2.6cqw] font-bold tracking-wide text-white">
                   {displayMemberId(member.memberId)}
                 </p>
               </div>
               <div>
-                <p className="text-[1.8cqw] uppercase tracking-[0.24em] text-white/45">Passing Year</p>
+                <p className="whitespace-nowrap text-[1.8cqw] uppercase tracking-[0.24em] text-white/45">Passing Year</p>
                 <p className="mt-[0.5cqw] text-[2.6cqw] font-bold text-white">{member.batch}</p>
               </div>
               <div>
-                <p className="text-[1.8cqw] uppercase tracking-[0.24em] text-white/45">Blood Group</p>
+                <p className="whitespace-nowrap text-[1.8cqw] uppercase tracking-[0.24em] text-white/45">Blood Group</p>
                 <p className="mt-[0.5cqw] text-[2.6cqw] font-bold text-white">{member.bloodGroup ?? "-"}</p>
               </div>
               <div>
-                <p className="text-[1.8cqw] uppercase tracking-[0.24em] text-white/45">Department</p>
+                <p className="whitespace-nowrap text-[1.8cqw] uppercase tracking-[0.24em] text-white/45">Department</p>
                 <p className="mt-[0.5cqw] text-[2.6cqw] font-bold text-white">{member.department ?? "-"}</p>
               </div>
               <div>
-                <p className="text-[1.8cqw] uppercase tracking-[0.24em] text-white/45">Date of Birth</p>
+                <p className="whitespace-nowrap text-[1.8cqw] uppercase tracking-[0.24em] text-white/45">Date of Birth</p>
                 <p className="mt-[0.5cqw] text-[2.6cqw] font-bold text-white">{formatDob(member.dob)}</p>
               </div>
               <div>
-                <p className="text-[1.8cqw] uppercase tracking-[0.24em] text-white/45">Contact</p>
+                <p className="whitespace-nowrap text-[1.8cqw] uppercase tracking-[0.24em] text-white/45">Contact</p>
                 <p className="mt-[0.5cqw] font-mono text-[2.6cqw] font-bold text-white">
                   {member.whatsapp ?? "-"}
                 </p>
               </div>
               <div className="col-span-2 border-t border-white/10 pt-[2cqw]">
-                <p className="text-[1.8cqw] uppercase tracking-[0.24em] text-white/45">Email</p>
+                <p className="whitespace-nowrap text-[1.8cqw] uppercase tracking-[0.24em] text-white/45">Email</p>
                 <p className="mt-[0.5cqw] truncate text-[2.4cqw] font-semibold text-white/90">
                   {member.email}
                 </p>
               </div>
               <div className="col-span-2">
-                <p className="text-[1.8cqw] uppercase tracking-[0.24em] text-white/45">Profession</p>
+                <p className="whitespace-nowrap text-[1.8cqw] uppercase tracking-[0.24em] text-white/45">Profession</p>
                 <p className="mt-[0.5cqw] truncate text-[2.6cqw] font-semibold text-[#f0cd7e]">
                   {member.profession ?? "-"}
                 </p>
@@ -272,11 +276,11 @@ function CardBack({ verifyUrl, memberName }: { verifyUrl: string; memberName: st
           <h3 className="font-display text-gold-gradient mt-[1cqw] text-[10cqw] font-black leading-none">
             BCBHS
           </h3>
-          <p className="mt-[1.1cqw] text-[3.1cqw] font-semibold uppercase tracking-[0.42em] text-white">
+          <p className="mt-[1.1cqw] whitespace-nowrap text-[3.1cqw] font-semibold uppercase tracking-[0.36em] text-white">
             Alumni Association
           </p>
           <StarDivider className="mt-[1.5cqw] w-[60cqw]" />
-          <p className="mt-[1.3cqw] text-[2.3cqw] uppercase tracking-[0.3em] text-white/85">
+          <p className="mt-[1.3cqw] whitespace-nowrap text-[2.15cqw] uppercase tracking-[0.24em] text-white/85">
             Bogura Cantonment Board High School
           </p>
 
@@ -288,11 +292,11 @@ function CardBack({ verifyUrl, memberName }: { verifyUrl: string; memberName: st
           </div>
 
           <div className="mt-[2.3cqw] rounded-full bg-gradient-to-r from-[#b98a2f] via-[#e9c766] to-[#b98a2f] px-[8cqw] py-[1.6cqw]">
-            <p className="text-[3.4cqw] font-extrabold uppercase tracking-[0.3em] text-[#0a1430]">
+            <p className="whitespace-nowrap text-[3.4cqw] font-extrabold uppercase tracking-[0.3em] text-[#0a1430]">
               Scan Me
             </p>
           </div>
-          <p className="mt-[1.4cqw] text-[2.45cqw] uppercase tracking-[0.52em] text-white/90">
+          <p className="mt-[1.4cqw] whitespace-nowrap text-[2.45cqw] uppercase tracking-[0.44em] text-white/90">
             Verify Membership
           </p>
 
@@ -300,7 +304,7 @@ function CardBack({ verifyUrl, memberName }: { verifyUrl: string; memberName: st
           <div className="mt-[2.3cqw] w-full rounded-[2.6cqw] border border-[#d4a94e]/45 bg-[#0d1d40]/70 px-[4cqw] pb-[1.6cqw] pt-[0.8cqw]">
             <p className="font-signature text-[7.2cqw] leading-tight text-white">{memberName}</p>
             <div className="mx-auto mt-[0.4cqw] h-px w-[45%] bg-gradient-to-r from-transparent via-[#d4a94e] to-transparent" />
-            <p className="mt-[1.1cqw] text-[2cqw] uppercase tracking-[0.42em] text-[#d4a94e]">
+            <p className="mt-[1.1cqw] whitespace-nowrap text-[2cqw] uppercase tracking-[0.36em] text-[#d4a94e]">
               Authorized Signature
             </p>
           </div>
@@ -314,7 +318,7 @@ function CardBack({ verifyUrl, memberName }: { verifyUrl: string; memberName: st
 
           <div className="flex-1" />
           <StarDivider className="w-[44cqw]" />
-          <p className="mt-[1.6cqw] text-[2.7cqw] font-semibold uppercase leading-[1.5] tracking-[0.34em] text-[#e9c766]">
+          <p className="mt-[1.6cqw] whitespace-nowrap text-[2.7cqw] font-semibold uppercase leading-[1.5] tracking-[0.34em] text-[#e9c766]">
             Once a BCBHSian
             <br />
             Always a Family
