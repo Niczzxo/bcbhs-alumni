@@ -92,7 +92,14 @@ export const metadata: Metadata = {
     images: ["/images/og.jpg"],
   },
   icons: {
-    icon: "/favicon.ico",
+    /* Declare the big 192px PNG first (owner, 2026-12-16): Google
+       search kept showing the stale pre-navy favicon, a small emblem
+       in a white ring, because only the .ico was declared. A newly
+       declared large icon gives Google a fresh candidate to fetch. */
+    icon: [
+      { url: "/icon.png", sizes: "192x192", type: "image/png" },
+      { url: "/favicon.ico", sizes: "48x48", type: "image/x-icon" },
+    ],
     apple: "/apple-touch-icon.png",
   },
 };
