@@ -50,6 +50,7 @@ export default function AdminPage() {
     [
       { kind: "events", perm: "manage_events", label: "Events" },
       { kind: "announcements", perm: "post_announcements", label: "Announcements" },
+      { kind: "banners", perm: "manage_banners", label: "Banners" },
       { kind: "gallery", perm: "manage_gallery", label: "Gallery" },
       { kind: "committee", perm: "manage_committee", label: "Committee" },
     ] as { kind: ContentKind; perm: string; label: string }[]

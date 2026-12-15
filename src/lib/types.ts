@@ -102,6 +102,24 @@ export interface AnnouncementItem {
   title: string;
   body: string;
   createdAt: string;
+  /** "YYYY-MM-DD" last day on the homepage Notice Board (owner,
+      2026-12-16). Null/absent = stays forever; after this date the
+      announcement hides itself (it stays in the dashboard). */
+  expiresAt?: string | null;
+}
+
+/** Homepage occasion banner (owner, 2026-12-16): managed from the
+    dashboard Banners section, shown only between showFrom and
+    showUntil (both "YYYY-MM-DD", Asia/Dhaka days, inclusive). */
+export interface BannerItem {
+  id: string;
+  image: string; // data URL, compressed in the browser like gallery photos
+  eyebrow?: string; // small gold line above the title, e.g. "16 December"
+  title: string;
+  body?: string;
+  showFrom: string;
+  showUntil: string;
+  createdAt: string;
 }
 
 export interface SiteContent {
@@ -203,6 +221,7 @@ export const PERMISSIONS: { key: string; label: string; hint: string }[] = [
   { key: "manage_events", label: "Manage Events", hint: "Create, edit & delete events" },
   { key: "manage_gallery", label: "Manage Gallery", hint: "Upload & curate gallery photos" },
   { key: "post_announcements", label: "Post Announcements", hint: "Publish notices to all members" },
+  { key: "manage_banners", label: "Manage Banners", hint: "Homepage occasion banners with show dates" },
   { key: "view_member_data", label: "View Member Data", hint: "See private contact details" },
   { key: "manage_committee", label: "Manage Committee", hint: "Edit leadership seats" },
   { key: "moderate_content", label: "Moderate Content", hint: "Remove posts & comments" },

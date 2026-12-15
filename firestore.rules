@@ -195,6 +195,10 @@ service cloud.firestore {
       allow read: if true;
       allow write: if can('post_announcements');
     }
+    match /banners/{bannerId} {
+      allow read: if true;
+      allow write: if can('manage_banners');
+    }
 
     match /committee/{seatId} {
       allow read: if true;

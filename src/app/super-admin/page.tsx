@@ -582,6 +582,7 @@ export default function SuperAdminPage() {
     },
     { key: "events", label: "Events", content: <ContentManager kind="events" /> },
     { key: "announcements", label: "Announcements", content: <ContentManager kind="announcements" /> },
+    { key: "banners", label: "Banners", content: <ContentManager kind="banners" /> },
     { key: "gallery", label: "Gallery", content: <ContentManager kind="gallery" /> },
     { key: "committee", label: "Committee", content: <ContentManager kind="committee" /> },
     ...V2_SECTIONS.map((v) => ({

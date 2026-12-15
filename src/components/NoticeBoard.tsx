@@ -91,7 +91,17 @@ export default function NoticeBoard() {
     setNow(Date.now());
   }, []);
 
-  const sorted = [...announcements].sort(
+  /* Owner, 2026-12-16: an announcement with a Show-until date hides
+     itself after that Dhaka day; no date = stays forever. */
+  const today =
+    now === null
+      ? null
+      : new Date(now).toLocaleDateString("en-CA", { timeZone: "Asia/Dhaka" });
+  const visible = announcements.filter(
+    (a) => !a.expiresAt || today === null || a.expiresAt >= today,
+  );
+
+  const sorted = [...visible].sort(
     (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
   );
 

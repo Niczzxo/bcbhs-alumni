@@ -1,6 +1,7 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import VictoryDayBanner from "@/components/VictoryDayBanner";
+import HomeBanners from "@/components/HomeBanners";
 import NoticeBoard from "@/components/NoticeBoard";
 import StatsBand from "@/components/StatsBand";
 import Committee from "@/components/Committee";
@@ -18,6 +19,7 @@ export default function Home() {
       <main>
         <Hero />
         <VictoryDayBanner />
+        <HomeBanners />
         <NoticeBoard />
         <StatsBand />
         <Committee />

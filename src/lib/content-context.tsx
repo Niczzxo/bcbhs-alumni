@@ -32,6 +32,7 @@ import {
 import { DEFAULT_FUND_INFO, DEFAULT_SITE_CONTENT } from "./types";
 import type {
   AnnouncementItem,
+  BannerItem,
   BatchLink,
   BloodRequest,
   CommitteeSeat,
@@ -51,6 +52,7 @@ interface DemoContent {
   gallery: GalleryPhoto[];
   committee: CommitteeSeat[];
   announcements: AnnouncementItem[];
+  banners: BannerItem[];
   jobs: JobPost[];
   bloodRequests: BloodRequest[];
   mentors: MentorProfile[];
@@ -66,6 +68,7 @@ function seedContent(): DemoContent {
     gallery: DEMO_GALLERY,
     committee: DEMO_COMMITTEE,
     announcements: DEMO_ANNOUNCEMENTS,
+    banners: [],
     jobs: DEMO_JOBS,
     bloodRequests: DEMO_BLOOD_REQUESTS,
     mentors: DEMO_MENTORS,
@@ -81,11 +84,12 @@ interface ContentContextValue {
   gallery: GalleryPhoto[];
   committee: CommitteeSeat[];
   announcements: AnnouncementItem[];
+  banners: BannerItem[];
   jobs: JobPost[];
   siteContent: SiteContent;
   loading: boolean;
   /** Collections whose first snapshot has arrived; pages gate on
-      their own slice instead of waiting for all sixteen. */
+      their own slice instead of waiting for every subscription. */
   ready: ReadonlySet<string>;
   addEvent: (e: Omit<PortalEvent, "id">) => Promise<void>;
   updateEvent: (id: string, e: Partial<PortalEvent>) => Promise<void>;
@@ -99,6 +103,9 @@ interface ContentContextValue {
   addAnnouncement: (a: Omit<AnnouncementItem, "id" | "createdAt">) => Promise<void>;
   updateAnnouncement: (id: string, a: Partial<AnnouncementItem>) => Promise<void>;
   removeAnnouncement: (id: string) => Promise<void>;
+  addBanner: (b: Omit<BannerItem, "id" | "createdAt">) => Promise<void>;
+  updateBanner: (id: string, b: Partial<BannerItem>) => Promise<void>;
+  removeBanner: (id: string) => Promise<void>;
   addJob: (j: Omit<JobPost, "id" | "createdAt">) => Promise<void>;
   updateJob: (id: string, j: Partial<JobPost>) => Promise<void>;
   removeJob: (id: string) => Promise<void>;
@@ -135,6 +142,7 @@ function emptyContent(): DemoContent {
     gallery: [],
     committee: [],
     announcements: [],
+    banners: [],
     jobs: [],
     bloodRequests: [],
     mentors: [],
@@ -146,7 +154,7 @@ function emptyContent(): DemoContent {
 }
 
 const CONTENT_KEYS = [
-  "events", "gallery", "committee", "announcements", "jobs", "bloodRequests",
+  "events", "gallery", "committee", "announcements", "banners", "jobs", "bloodRequests",
   "mentors",
   "fundDonors", "batchLinks", "fundInfo", "siteContent",
 ] as const;
@@ -204,7 +212,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
            for a guest), with a hard fallback, so pages can show a real
            loading state instead of flashing empty copy like "No photos
            yet" while the first fetch is in flight (perf fix, 2026-10-23). */
-        const TOTAL_SUBS = 16;
+        const TOTAL_SUBS = 12;
         let arrived = 0;
         const markArrived = (key: string) => {
           arrived += 1;
@@ -248,6 +256,17 @@ export function ContentProvider({ children }: { children: ReactNode }) {
               announcements: snap.docs.map((d) => ({
                 id: d.id,
                 ...(d.data() as Omit<AnnouncementItem, "id">),
+              })),
+            }));
+          }),
+          onSnapshot(collection(db, "banners"), (snap) => {
+            markArrived("banners");
+            if (cancelled) return;
+            setContent((p) => ({
+              ...p,
+              banners: snap.docs.map((d) => ({
+                id: d.id,
+                ...(d.data() as Omit<BannerItem, "id">),
               })),
             }));
           }),
@@ -341,6 +360,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
         | "gallery"
         | "committee"
         | "announcements"
+        | "banners"
         | "jobs"
         | "requests"
         | "mentors"
@@ -390,6 +410,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
       gallery: content.gallery,
       committee: content.committee,
       announcements: content.announcements,
+      banners: content.banners,
       jobs: content.jobs,
       siteContent: content.siteContent,
       loading,
@@ -415,6 +436,13 @@ export function ContentProvider({ children }: { children: ReactNode }) {
       updateAnnouncement: (id, a) =>
         mutate("announcements", "update", id, a as Record<string, unknown>),
       removeAnnouncement: (id) => mutate("announcements", "remove", id),
+      addBanner: (b) =>
+        mutate("banners", "add", null, {
+          ...b,
+          createdAt: new Date().toISOString(),
+        } as Record<string, unknown>),
+      updateBanner: (id, b) => mutate("banners", "update", id, b as Record<string, unknown>),
+      removeBanner: (id) => mutate("banners", "remove", id),
       addJob: (j) =>
         mutate("jobs", "add", null, {
           ...j,
