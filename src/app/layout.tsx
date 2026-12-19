@@ -92,12 +92,15 @@ export const metadata: Metadata = {
     images: ["/images/og.jpg"],
   },
   icons: {
-    /* Declare the big 192px PNG first (owner, 2026-12-16): Google
-       search kept showing the stale pre-navy favicon, a small emblem
-       in a white ring, because only the .ico was declared. A newly
-       declared large icon gives Google a fresh candidate to fetch. */
+    /* Full-bleed emblem at fresh URLs (owner, 2026-12-19): Google
+       Search still served the stale pre-navy favicon (small emblem,
+       white ring) from its own cache even after the 192px icon was
+       declared on 2026-12-16. New file names force Google to fetch
+       a new resource instead of reusing the cached one, so the
+       emblem fills the whole circle like Facebook's icon. */
     icon: [
-      { url: "/icon.png", sizes: "192x192", type: "image/png" },
+      { url: "/favicon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/favicon-512.png", sizes: "512x512", type: "image/png" },
       { url: "/favicon.ico", sizes: "48x48", type: "image/x-icon" },
     ],
     apple: "/apple-touch-icon.png",
