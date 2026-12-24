@@ -99,6 +99,11 @@ export const metadata: Metadata = {
        a new resource instead of reusing the cached one, so the
        emblem fills the whole circle like Facebook's icon. */
     icon: [
+      /* Tab-sized transparent emblem first (owner, 2026-12-24): the
+         navy corners read as a black box in the browser tab. Chrome
+         picks this 32px transparent icon for the tab; Google Search
+         keeps using the large navy full-bleed icons below. */
+      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
       { url: "/favicon-192.png", sizes: "192x192", type: "image/png" },
       { url: "/favicon-512.png", sizes: "512x512", type: "image/png" },
       { url: "/favicon.ico", sizes: "48x48", type: "image/x-icon" },
