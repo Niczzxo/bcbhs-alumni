@@ -48,7 +48,7 @@ export const MEMBER_NAV_LINKS = [
   { label: "Members", href: "/members" },
   { label: "Gallery", href: "/gallery" },
   { label: "Events", href: "/events" },
-  { label: "Contacts", href: "/contact" },
+  { label: "Contact", href: "/contact" },
 ];
 
 /** The drawer's Profile link: same destination as the desktop chip
