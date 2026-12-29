@@ -109,7 +109,7 @@ export default function MentorshipPage() {
                     <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{m.bio}</p>
                     {user?.status === "approved" && (
                       <a
-                        href={`https://wa.me/${normalizeWhatsAppNumber(m.whatsapp)}?text=${encodeURIComponent(`Assalamu Alaikum! Ami ${user.name}, Batch ${user.batch}, BCBHS Mentorship program theke apnar guidance chachhi.`)}`}
+                        href={`https://wa.me/${normalizeWhatsAppNumber(m.whatsapp)}?text=${encodeURIComponent(`আসসালামু আলাইকুম! আমি ${user.name}, ব্যাচ ${user.batch}, BCBHS Mentorship program থেকে আপনার guidance চাচ্ছি।`)}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="mt-5 rounded-full border border-gold/40 px-5 py-2 text-center text-xs font-bold uppercase tracking-widest text-gold-2 transition-colors hover:bg-gold/10"

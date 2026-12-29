@@ -10,7 +10,8 @@ import { useDirectory } from "@/lib/data";
 import { useContent } from "@/lib/content-context";
 import { useAuth } from "@/lib/auth-context";
 import { useAuthModal } from "@/components/AuthModal";
-import { normalizeWhatsAppNumber } from "@/lib/whatsapp";
+import { urgentBloodWhatsappLink, urgentBloodShareLink, urgentBloodShareText } from "@/lib/whatsapp";
+import { SITE_WHATSAPP } from "@/lib/site";
 import { BLOOD_GROUPS, BD_DISTRICTS } from "@/lib/types";
 
 const inputCls =
@@ -20,7 +21,7 @@ const inputCls =
  * urgent-request board: members post a need, donors respond directly. */
 export default function BloodDonorsPage() {
   const members = useDirectory();
-  const { bloodRequests, addBloodRequest } = useContent();
+  const { bloodRequests, addBloodRequest, siteContent } = useContent();
   const { user } = useAuth();
   const { openAuthModal } = useAuthModal();
   const [group, setGroup] = useState("");
@@ -57,6 +58,7 @@ export default function BloodDonorsPage() {
     note: "",
   });
   const [posted, setPosted] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [formError, setFormError] = useState("");
 
   const submitRequest = async (e: React.FormEvent) => {
@@ -127,7 +129,7 @@ export default function BloodDonorsPage() {
           </p>
           <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {donors.map((m, i) => (
-              <MemberCard key={m.id} member={m} delay={Math.min(i % 6, 5) * 0.06} />
+              <MemberCard key={m.id} member={m} delay={Math.min(i % 6, 5) * 0.06} whatsappContext="blood" />
             ))}
           </div>
           {donors.length === 0 && (
@@ -177,12 +179,20 @@ export default function BloodDonorsPage() {
                             📞 Call {r.contact}
                           </a>
                           <a
-                            href={`https://wa.me/${normalizeWhatsAppNumber(r.contact)}`}
+                            href={urgentBloodWhatsappLink(r.contact, r.bloodGroup, user?.name, user?.batch)}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="rounded-full border border-gold/40 px-5 py-2 text-xs font-bold uppercase tracking-widest text-gold-2 hover:bg-gold/10"
                           >
                             WhatsApp
+                          </a>
+                          <a
+                            href={urgentBloodShareLink(r)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="rounded-full border border-emerald-400/40 px-5 py-2 text-xs font-bold uppercase tracking-widest text-emerald-300 hover:bg-emerald-500/10"
+                          >
+                            📤 Share to Group
                           </a>
                         </>
                       ) : (
@@ -220,10 +230,53 @@ export default function BloodDonorsPage() {
                   </button>
                 </>
               ) : posted ? (
-                <p className="mt-4 rounded-2xl border border-emerald-400/30 bg-emerald-400/10 p-4 text-sm text-emerald-200">
-                  ✅ Your request is live above. Donors can now call you directly. May Allah grant
-                  the patient a quick recovery.
-                </p>
+                <div className="mt-4 rounded-2xl border border-emerald-400/30 bg-emerald-400/10 p-4 text-sm text-emerald-200">
+                  <p>
+                    ✅ Your request is live above. Donors can now call you directly. May Allah grant
+                    the patient a quick recovery.
+                  </p>
+                  {/* Nobody sits on the portal all day (owner, 2026-12-29):
+                      one tap shares the ready alert into the alumni
+                      WhatsApp group, where members actually are. */}
+                  <p className="mt-3 font-semibold">
+                    এখনই alumni WhatsApp group-এ share করে দাও, সবাই তো সারাক্ষণ portal-এ থাকে না:
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-3">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        // WhatsApp cannot carry text into a specific group
+                        // (owner asked 2026-12-29): closest is copy the
+                        // alert and open the official group in one tap,
+                        // the requester pastes and sends.
+                        navigator.clipboard?.writeText(urgentBloodShareText(form)).catch(() => {});
+                        setCopied(true);
+                        window.open(siteContent.whatsappUrl?.trim() || SITE_WHATSAPP, "_blank");
+                      }}
+                      className="rounded-full bg-gradient-to-r from-emerald-600 via-emerald-500 to-emerald-600 px-5 py-2 text-xs font-bold uppercase tracking-widest text-white"
+                    >
+                      📤 Official Group-এ পাঠাও
+                    </button>
+                    <a
+                      href={urgentBloodShareLink(form)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-full border border-emerald-400/40 px-5 py-2 text-xs font-bold uppercase tracking-widest text-emerald-300 hover:bg-emerald-500/10"
+                    >
+                      অন্য কোথাও Share
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard?.writeText(urgentBloodShareText(form)).catch(() => {});
+                        setCopied(true);
+                      }}
+                      className="rounded-full border border-gold/40 px-5 py-2 text-xs font-bold uppercase tracking-widest text-gold-2 hover:bg-gold/10"
+                    >
+                      {copied ? "✅ Copied, group-এ paste করে send দাও" : "লেখাটা Copy করো"}
+                    </button>
+                  </div>
+                </div>
               ) : (
                 <form onSubmit={submitRequest} className="mt-6 grid gap-4 sm:grid-cols-2">
                   <input className={inputCls} placeholder="Patient name *" value={form.patientName}

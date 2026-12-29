@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import type { UserProfile } from "@/lib/types";
 import { useAuth } from "@/lib/auth-context";
+import { bloodDonorWhatsappLink } from "@/lib/whatsapp";
 import Reveal from "./Reveal";
 import WhatsAppButton from "./WhatsAppButton";
 import PhotoLightbox from "./PhotoLightbox";
@@ -84,7 +85,18 @@ export function Avatar({
 }
 
 /** Alumni card for directory / search grids. */
-export default function MemberCard({ member, delay = 0 }: { member: UserProfile; delay?: number }) {
+export default function MemberCard({
+  member,
+  delay = 0,
+  whatsappContext,
+}: {
+  member: UserProfile;
+  delay?: number;
+  /* "blood" on the blood donor directory: the WhatsApp button then
+     carries a blood-request message instead of the generic greeting
+     (owner, 2026-12-29). */
+  whatsappContext?: "blood";
+}) {
   /* WhatsApp contact is members-only: signed-out visitors and pending
      accounts never see the button (it would hand out the number). */
   const { user } = useAuth();
@@ -171,7 +183,14 @@ export default function MemberCard({ member, delay = 0 }: { member: UserProfile;
         </Link>
         {member.whatsapp && canContact && (
           <div className="absolute right-4 top-4">
-            <WhatsAppButton whatsapp={member.whatsapp} />
+            <WhatsAppButton
+              whatsapp={member.whatsapp}
+              href={
+                whatsappContext === "blood"
+                  ? bloodDonorWhatsappLink(member.whatsapp, member.bloodGroup, user?.name, user?.batch)
+                  : undefined
+              }
+            />
           </div>
         )}
       </div>

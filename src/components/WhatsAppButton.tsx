@@ -12,13 +12,18 @@ import { WhatsAppIcon } from "./Footer";
 export default function WhatsAppButton({
   whatsapp,
   labeled = false,
+  href: hrefOverride,
 }: {
   whatsapp?: string;
   labeled?: boolean;
+  /* Context-specific pre-built link (e.g. blood donor message from
+     the blood directory, owner 2026-12-29); default is the generic
+     greeting. */
+  href?: string;
 }) {
   const { user } = useAuth();
   if (!whatsapp) return null;
-  const href = whatsappChatLink(whatsapp, user?.name, user?.batch);
+  const href = hrefOverride ?? whatsappChatLink(whatsapp, user?.name, user?.batch);
 
   if (labeled) {
     return (
